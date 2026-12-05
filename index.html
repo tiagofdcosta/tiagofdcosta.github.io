@@ -22,6 +22,7 @@ h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:700}
 .grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px max(20px,4vw) 24px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.col{display:grid;gap:16px;align-content:start}
+.contact{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}
 h2{font-size:1.15rem;margin-bottom:12px}
 h3{font-size:.9rem;color:var(--muted);font-weight:500;margin:12px 0 6px}
 h2+h3{margin-top:0}
@@ -59,10 +60,6 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
    <h3>Methodologies</h3><div class="chips"><span>Agile/Scrum</span><span>Kanban</span><span>CI/CD</span></div>
   </section>
   <section class="card">
-   <h2>Certifications</h2>
-   <ul class="edu"><li><b>AI Fluency: Framework and Foundations</b><i>Anthropic · 2026</i></li><li><b>Introduction to Generative AI</b><i>Google · 2026</i></li><li><b>Introduction to Large Language Models</b><i>Google · 2026</i></li></ul>
-  </section>
-  <section class="card">
    <h2>Languages</h2>
    <ul class="edu"><li><b>Portuguese</b><i>native</i></li><li><b>English</b><i>professional (B2)</i></li><li><b>Spanish</b><i>fluent (C1)</i></li></ul>
   </section>
@@ -93,10 +90,14 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
    </ul>
   </section>
   <section class="card">
-   <h2>Contact</h2>
-   <div class="row" style="margin-top:0"><a class="btn" href="mailto:tiagofdcosta16@gmail.com">Email me</a><a class="btn ghost" href="CV_Tiago_Costa_v2.pdf" download="Tiago_Costa_CV.pdf">Download CV</a><a class="btn ghost" href="https://www.linkedin.com/in/tiago-costa-29b1b97b">LinkedIn</a><a class="btn ghost" href="https://github.com/tiagofdcosta">GitHub</a></div>
+   <h2>Certifications</h2>
+   <ul class="edu"><li><b>AI Fluency: Framework and Foundations</b><i>Anthropic · 2026</i></li><li><b>Introduction to Generative AI</b><i>Google · 2026</i></li><li><b>Introduction to Large Language Models</b><i>Google · 2026</i></li></ul>
   </section>
  </div>
+ <section class="card contact">
+  <h2>Contact</h2>
+  <div class="row" style="margin-top:0;justify-content:center"><a class="btn" href="mailto:tiagofdcosta16@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/tiago-costa-29b1b97b">LinkedIn</a><a class="btn ghost" href="https://github.com/tiagofdcosta">GitHub</a><a class="btn ghost" href="CV_Tiago_Costa_v2.pdf" download="Tiago_Costa_CV.pdf">Download CV</a></div>
+ </section>
 </main>
 </div>
 </body>
