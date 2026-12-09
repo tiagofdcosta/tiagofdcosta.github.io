@@ -77,8 +77,8 @@ h1, h2, h3 {
 --------------------------------------------------------- */
 .hero {
   position: relative;
-  flex: 0 0 34svh;
-  min-height: 230px;
+  flex: 0 0 42svh;
+  min-height: 280px;
   display: flex;
   align-items: flex-end;
   padding:
@@ -400,8 +400,18 @@ a:focus-visible {
 
 /* Responsive layout: stack columns on smaller screens. */
 @media (max-width: 860px) {
+  .hero {
+    min-height: 340px;
+  }
+
   .hero .summary {
     white-space: normal;
+  }
+
+  .hero h1,
+  .hero .location,
+  .hero p {
+    max-width: calc(100% - 16px);
   }
 
   .grid {
@@ -409,9 +419,14 @@ a:focus-visible {
   }
 
   .contact {
-    top: 12px;
-    right: 12px;
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: 1;
+    width: calc(100% - 40px);
     max-width: calc(100vw - 24px);
+    margin: 12px 20px 0;
+    justify-self: center;
   }
 
   .contact .row {
