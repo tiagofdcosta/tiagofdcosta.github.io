@@ -3,102 +3,560 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Tiago Costa — Electrical Engineer, Python developer and QA professional.">
 <title>Tiago Costa · Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f2a22;--ink:#eaf4ef;--muted:#b4c8c0;--acc:#5ccf9a;--card:#17382d;--line:rgba(255,255,255,.14);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.03em}
-.page{min-height:100%;display:flex;flex-direction:column}
-.hero{position:relative;flex:0 0 34svh;min-height:230px;display:flex;align-items:flex-end;padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,4vw) 22px;background:linear-gradient(180deg,rgba(7,20,28,.25) 0%,rgba(7,20,28,0) 40%,rgba(15,42,34,.85) 88%,#0f2a22 100%),url("hero.jpg") 45% 65%/cover no-repeat}
+/* ---------------------------------------------------------
+   Design tokens
+   Centralized colors and shared visual values.
+--------------------------------------------------------- */
+:root {
+  --bg: #0f2a22;
+  --ink: #eaf4ef;
+  --muted: #b4c8c0;
+  --acc: #5ccf9a;
+  --card: #17382d;
+  --line: rgba(255, 255, 255, .14);
+  --shadow: rgba(0, 0, 0, .18);
 
-.hero h1{color:#fff;text-shadow:0 2px 10px rgba(92,207,154,.85),0 1px 4px rgba(0,0,0,.8)}
-.hero p{margin-top:8px;color:#e3eee9;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.hero .location{color:#eaf4ef;font-weight:700}
-.hero .summary{white-space:nowrap}
-@media(max-width:860px){.hero .summary{white-space:normal}}
-.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px max(20px,4vw) 24px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.col{display:grid;gap:16px;align-content:start}
-.contact{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}
-h2{font-size:1.15rem;margin-bottom:12px}
-h3{font-size:.9rem;color:var(--muted);font-weight:500;margin:12px 0 6px}
-h2+h3{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips+.chips{margin-top:6px}
-.chips span{font-family:"JetBrains Mono",ui-monospace,monospace;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:4px 10px;border-radius:8px;font-size:.78rem}
-.job+.job{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.job small{color:var(--acc);font-weight:500;font-size:.76rem}.job h3{font-size:.98rem;color:var(--ink);margin:2px 0}.job p{font-size:.84rem;color:var(--muted)}.edu{list-style:none;padding:0;font-size:.84rem;color:var(--muted)}.edu li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.edu b{font-weight:500;color:var(--ink)}.edu i{font-style:normal;white-space:nowrap;font-size:.78rem}.proj+.proj{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.proj small{color:var(--acc);font-weight:500;font-size:.78rem}
-.proj h3{font-size:1.02rem;color:var(--ink);margin:2px 0 2px}
-.proj p{font-size:.88rem;color:var(--muted)}
-.card>p{color:var(--muted);font-size:.95rem}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{display:inline-block;background:var(--acc);color:#07111f;padding:10px 18px;border-radius:10px;font-weight:500;text-decoration:none}
-.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.1)}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ---------------------------------------------------------
+   Global reset and base typography
+--------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------
+   Page layout
+   The page uses a single hero followed by a responsive grid.
+--------------------------------------------------------- */
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Entry animation used only by the hero and cards. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------
+   Hero section
+--------------------------------------------------------- */
+.hero {
+  position: relative;
+  flex: 0 0 34svh;
+  min-height: 230px;
+  display: flex;
+  align-items: flex-end;
+  padding:
+    calc(20px + env(safe-area-inset-top, 0))
+    max(20px, 4vw)
+    22px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 20, 28, .25) 0%,
+      rgba(7, 20, 28, 0) 40%,
+      rgba(15, 42, 34, .85) 88%,
+      #0f2a22 100%
+    ),
+    url("hero.jpg") 45% 65% / cover no-repeat;
+  animation: fade-in-up .8s ease-out both;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  letter-spacing: .04em;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, .95),
+    0 0 12px rgba(0, 0, 0, .75);
+  animation: fade-in-up .7s .15s ease-out both;
+}
+
+.hero p {
+  margin-top: 8px;
+  color: #fff;
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, .95),
+    0 0 8px rgba(0, 0, 0, .7);
+  animation: fade-in-up .7s .28s ease-out both;
+}
+
+.hero .location {
+  color: #fff;
+  font-weight: 700;
+}
+
+.hero .summary {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   Main card grid
+--------------------------------------------------------- */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 8px max(20px, 4vw) 24px;
+}
+
+.col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+  animation: fade-in-up .65s ease-out both;
+}
+
+/* Details elements provide native, keyboard-accessible accordions. */
+.card summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.card summary::-webkit-details-marker {
+  display: none;
+}
+
+.card summary::after {
+  content: "+";
+  float: right;
+  color: var(--acc);
+  font-size: 1.1rem;
+}
+
+.card[open] summary::after {
+  content: "−";
+}
+
+.card summary h2 {
+  display: inline;
+}
+
+/* Small stagger keeps the entrance animation from feeling abrupt. */
+.card:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.card:nth-child(3) {
+  animation-delay: .24s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(92, 207, 154, .38);
+  box-shadow: 0 12px 28px var(--shadow);
+}
+
+/* Typography and heading hierarchy */
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 12px 0 6px;
+}
+
+h2 + h3 {
+  margin-top: 0;
+}
+
+/* Core skill labels */
+.col:first-child .card:first-child h3 {
+  color: var(--acc);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips + .chips {
+  margin-top: 6px;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .05);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .62rem;
+}
+
+/* Professional experience */
+.job + .job {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.job small {
+  color: var(--acc);
+  font-weight: 500;
+  font-size: .76rem;
+}
+
+.job h3 {
+  margin: 2px 0;
+  color: var(--ink);
+  font-size: .98rem;
+}
+
+.job p {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.earlier-experience {
+  margin-top: 12px;
+  font-size: .8rem;
+}
+
+/* Education, languages and projects */
+.edu {
+  list-style: none;
+  padding: 0;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.edu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.edu b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.edu i {
+  white-space: nowrap;
+  font-size: .78rem;
+  font-style: normal;
+}
+
+.proj + .proj {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.proj small {
+  color: var(--acc);
+  font-weight: 500;
+  font-size: .78rem;
+}
+
+.proj h3 {
+  margin: 2px 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.proj p {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.card > p {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Buttons and contact section */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--acc);
+  color: #07111f;
+  font-size: .78rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn.ghost {
+  border: 1px solid rgba(255, 255, 255, .38);
+  background: rgba(15, 42, 34, .78);
+  color: #fff;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.contact {
+  position: fixed;
+  top: 20px;
+  right: max(20px, 4vw);
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.contact .row {
+  flex-wrap: nowrap;
+  margin-top: 0;
+}
+
+/* Certifications with verification links */
+.certifications {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.certifications a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.certifications a:hover {
+  border-color: var(--acc);
+  background: rgba(92, 207, 154, .08);
+}
+
+/* Responsive layout: stack columns on smaller screens. */
+@media (max-width: 860px) {
+  .hero .summary {
+    white-space: normal;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    top: 12px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .contact .row {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* Respect user preferences for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 <body>
 <div class="page">
-<header class="hero">
- <div>
-  <h1>Tiago Costa</h1>
-  <p class="location">Lisbon, Portugal</p>
-  <p><b>Electrical Engineer · Python · SQL · AI</b><br><span class="summary">10+ years validating custom industrial hardware and software systems: FAT/SAT, functional, integration and regression testing.</span><br>Now combining Python, SQL and AI.</p>
- </div>
-</header>
-<main class="grid">
- <div class="col">
-  <section class="card">
-   <h2>Core skills</h2>
-   <h3>Testing</h3><div class="chips"><span>FAT/SAT</span><span>Regression</span><span>Integration</span><span>Acceptance</span><span>Log analysis</span><span>Root cause analysis</span></div>
-   <h3>Tools</h3><div class="chips"><span>Python</span><span>Playwright</span><span>API</span><span>JSON</span><span>SQL</span><span>HTML/CSS</span></div><div class="chips"><span>LLM</span><span>LangChain</span><span>RAG</span><span>Machine Learning</span></div>
-   <h3>Industrial Automation</h3><div class="chips"><span>Siemens PLC</span><span>OMRON PLC</span><span>TCP/IP</span><span>EtherNet/IP</span><span>PROFINET</span></div>
-   <h3>Methodologies</h3><div class="chips"><span>Agile/Scrum</span><span>Kanban</span><span>CI/CD</span></div>
-  </section>
-  <section class="card">
-   <h2>Languages</h2>
-   <ul class="edu"><li><b>Portuguese</b><i>native</i></li><li><b>English</b><i>professional (B2)</i></li><li><b>Spanish</b><i>fluent (C1)</i></li></ul>
-  </section>
- </div>
- <div class="col">
-  <section class="card">
-   <h2>Experience</h2>
-   <div class="job"><small>Feb 2017 – Present</small><h3>Service Engineer · Macsa ID</h3><p>Plan and execute FAT and SAT for custom industrial printing and traceability systems. Validate custom software and equipment against customer requirements, troubleshoot faults on-site or remotely by analysing logs, integrate systems with PLCs and databases, and train customer teams. Traceability projects across Europe.</p></div>
-   <div class="job"><small>Mar 2015 – Jan 2017</small><h3>Service Engineer · Domino</h3><p>Executed FAT and SAT for custom industrial printing systems. Installed, tested and repaired laser, inkjet and thermal-transfer equipment.</p></div>
-   <div class="job"><small>Oct 2012 – Feb 2015</small><h3>Process Engineering &amp; Continuous Improvement · Generis Farmacêutica</h3><p>Coordinated equipment installation, calibration, qualification and validation; led preventive maintenance plans.</p></div>
-   <p style="margin-top:12px;font-size:.8rem">Earlier: Lusomedicamenta (2011–2012), Visteon (2007–2011), SUCH (2007).</p>
-  </section>
- </div>
- <div class="col">
-  <section class="card">
-   <h2>Selected project</h2>
-   <div class="proj"><small>Automotive customer</small><h3>Vehicle Serial Number Laser Marking</h3><p>End-to-end system: JSON data sent via API to SQL, then to the laser, controlled by a custom .NET app. Co-developed with software engineers; led testing, installation, improvement, training and customer support.</p></div>
-  </section>
-  <section class="card">
-   <h2>Education &amp; training</h2>
-   <ul class="edu">
-    <li><b>Python &amp; QA Tester</b><i>2025 – Present</i></li>
-    <li><b>HTML, CSS and JavaScript</b><i>2026 – Present</i></li>
-    <li><b>SQL Databases &amp; Data Analysis</b><i>2026 – Present</i></li>
-    <li><b>AI for Programmers</b><i>2026</i></li>
-    <li><b>Electrical Engineering · ISEL</b><i>2009 – 2014</i></li>
-    <li><b>Automation &amp; Electronics · INETE</b><i>2004 – 2007</i></li>
-   </ul>
-  </section>
-  <section class="card">
-   <h2>Certifications</h2>
-   <ul class="edu"><li><b>AI Fluency: Framework and Foundations</b><i>Anthropic · 2026</i></li><li><b>Introduction to Generative AI</b><i>Google · 2026</i></li><li><b>Introduction to Large Language Models</b><i>Google · 2026</i></li></ul>
-  </section>
- </div>
- <section class="card contact">
-  <h2>Contact</h2>
-  <div class="row" style="margin-top:0;justify-content:center"><a class="btn" href="mailto:tiagofdcosta16@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/tiago-costa-29b1b97b">LinkedIn</a><a class="btn ghost" href="https://github.com/tiagofdcosta">GitHub</a><a class="btn ghost" href="CV_Tiago_Costa_v2.pdf" download="Tiago_Costa_CV.pdf">Download CV</a></div>
- </section>
-</main>
+
+  <!-- Main introduction -->
+  <header class="hero">
+    <div>
+      <h1>Tiago Costa</h1>
+      <p class="location">Lisbon, Portugal</p>
+      <p>
+        <b>Electrical Engineer · Python · SQL · AI</b><br>
+        <span class="summary">10+ years validating custom industrial hardware and software systems: FAT/SAT, functional, integration and regression testing.</span><br>
+        Now combining Python, SQL and AI.
+      </p>
+    </div>
+  </header>
+
+  <!-- Three-column information grid -->
+  <main class="grid">
+
+    <!-- Core skills and languages -->
+    <div class="col">
+      <details class="card">
+        <summary><h2>Core skills</h2></summary>
+        <h3>Testing</h3>
+        <div class="chips">
+          <span>FAT/SAT</span><span>Regression</span><span>Integration</span><span>Acceptance</span>
+          <span>Log analysis</span><span>Root cause analysis</span><span>Troubleshooting</span><span>Remote support</span>
+        </div>
+
+        <h3>Tools</h3>
+        <div class="chips">
+          <span>Python</span><span>Playwright</span><span>API</span><span>JSON</span><span>SQL</span><span>HTML/CSS</span>
+        </div>
+        <div class="chips">
+          <span>LLM</span><span>LangChain</span><span>RAG</span><span>Machine Learning</span>
+        </div>
+
+        <h3>Industrial Automation</h3>
+        <div class="chips">
+          <span>Siemens PLC</span><span>OMRON PLC</span><span>TCP/IP</span><span>EtherNet/IP</span><span>PROFINET</span>
+        </div>
+
+        <h3>Methodologies</h3>
+        <div class="chips">
+          <span>Agile/Scrum</span><span>Kanban</span><span>CI/CD</span>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><h2>Languages</h2></summary>
+        <ul class="edu">
+          <li><b>Portuguese</b><i>native</i></li>
+          <li><b>English</b><i>professional (B2)</i></li>
+          <li><b>Spanish</b><i>fluent (C1)</i></li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- Professional experience -->
+    <div class="col">
+      <details class="card">
+        <summary><h2>Experience</h2></summary>
+        <div class="job">
+          <small>Feb 2017 – Present</small>
+          <h3>Service Engineer · Macsa ID</h3>
+          <p>Plan and execute FAT and SAT for custom industrial printing and traceability systems. Validate custom software and equipment against customer requirements, troubleshoot faults on-site or remotely by analysing logs, integrate systems with PLCs and databases, and train customer teams. Traceability projects across Europe.</p>
+        </div>
+        <div class="job">
+          <small>Mar 2015 – Jan 2017</small>
+          <h3>Service Engineer · Domino</h3>
+          <p>Executed FAT and SAT for custom industrial printing systems. Installed, tested and repaired laser, inkjet and thermal-transfer equipment.</p>
+        </div>
+        <div class="job">
+          <small>Oct 2012 – Feb 2015</small>
+          <h3>Process Engineering &amp; Continuous Improvement · Generis Farmacêutica</h3>
+          <p>Coordinated equipment installation, calibration, qualification and validation; led preventive maintenance plans.</p>
+        </div>
+        <p class="earlier-experience">Earlier: Lusomedicamenta (2011–2012), Visteon (2007–2011), SUCH (2007).</p>
+      </details>
+    </div>
+
+    <!-- Projects, education and certifications -->
+    <div class="col">
+      <details class="card">
+        <summary><h2>Selected project</h2></summary>
+        <div class="proj">
+          <small>Automotive customer</small>
+          <h3>Vehicle Serial Number Laser Marking</h3>
+          <p>End-to-end system: JSON data sent via API to SQL, then to the laser, controlled by a custom .NET app. Co-developed with software engineers; led testing, installation, improvement, training and customer support.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><h2>Education &amp; training</h2></summary>
+        <ul class="edu">
+          <li><b>Python &amp; QA Tester</b><i>2025 – Present</i></li>
+          <li><b>HTML, CSS and JavaScript</b><i>2026 – Present</i></li>
+          <li><b>SQL Databases &amp; Data Analysis</b><i>2026 – Present</i></li>
+          <li><b>AI for Programmers</b><i>2026</i></li>
+          <li><b>Electrical Engineering · ISEL</b><i>2009 – 2014</i></li>
+          <li><b>Automation &amp; Electronics · INETE</b><i>2004 – 2007</i></li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary><h2>Certifications</h2></summary>
+        <div class="certifications">
+          <a href="https://academy.claude.com/verify/5ec65d04204544022149d6b71b6353b6" target="_blank" rel="noopener noreferrer">Claude Academy · AI Fluency</a>
+          <a href="https://oaiacademy.credential.net/bac5b5c9-b167-4a61-9324-7545586049c0" target="_blank" rel="noopener noreferrer">OpenAI Academy · AI Foundations</a>
+          <a href="https://www.skills.google/public_profiles/1c9d1754-db33-431c-b01f-7f20e12a9df1/badges/29946531" target="_blank" rel="noopener noreferrer">Google · Intro to Large Language Models</a>
+          <a href="https://www.skills.google/public_profiles/1c9d1754-db33-431c-b01f-7f20e12a9df1/badges/29934286" target="_blank" rel="noopener noreferrer">Google · Intro to Generative AI</a>
+        </div>
+      </details>
+    </div>
+
+    <!-- Fixed contact actions -->
+    <section class="contact" aria-label="Contact links">
+      <div class="row">
+        <a class="btn" href="mailto:tiagofdcosta16@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/tiago-costa-29b1b97b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/tiagofdcosta" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn ghost" href="CV_Tiago_Costa_v2.pdf" download="Tiago_Costa_CV.pdf">Download CV</a>
+      </div>
+    </section>
+  </main>
 </div>
 </body>
 </html>
